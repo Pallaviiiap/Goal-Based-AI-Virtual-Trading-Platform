@@ -1,12 +1,20 @@
-const {Schema} = require('mongoose'); // Import the Schema class from the mongoose library to define the structure of the holdings data in the MongoDB database
+const { Schema } = require("mongoose");
 
-const HoldingsSchema = new Schema({
-    name: String,
-    qty: Number,
-    avg: Number,
-    price: Number,
-    net: String,
-    day: String,
-}); // Create a new schema for holdings data with an empty structure, which can be expanded later to include fields such as instrument name, quantity, average cost, last traded price, current value, profit/loss, and other relevant information
+const HoldingsSchema = new Schema(
+  {
+    userId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
+    name: { type: String, required: true, trim: true, uppercase: true },
+    qty: { type: Number, required: true, min: 0 },
+    avgBuyPricePaise: { type: Number, required: true, min: 0 },
+    currentPricePaise: { type: Number, required: true, min: 0 },
+    investedPaise: { type: Number, required: true, min: 0 },
+    currentValuePaise: { type: Number, required: true, min: 0 },
+    net: { type: String, default: "0.00%" },
+    day: { type: String, default: "0.00%" },
+  },
+  { timestamps: true }
+);
 
-module.exports = {HoldingsSchema}; // Export the HoldingsSchema so that it can be used in other parts of the application, such as in models or controllers that interact with the MongoDB database
+HoldingsSchema.index({ userId: 1, name: 1 }, { unique: true });
+
+module.exports = { HoldingsSchema };

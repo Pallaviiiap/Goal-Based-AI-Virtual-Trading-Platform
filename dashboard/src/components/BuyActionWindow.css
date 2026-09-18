@@ -1,0 +1,104 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(23, 26, 31, 0.42);
+}
+
+.trade-modal {
+  width: min(100%, 460px);
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-dialog);
+}
+
+.modal-title-row {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modal-title-row h2 {
+  margin: 5px 0 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.modal-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--text-secondary);
+  background: var(--bg-main);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.modal-description {
+  margin: 15px 0 22px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.trade-modal .inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.trade-modal label span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.trade-modal label input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--text-primary);
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: 0;
+}
+
+.trade-modal label input:focus {
+  border-color: var(--accent);
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.modal-footer > div {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-footer .btn-danger {
+  color: #fff;
+  background: var(--danger);
+}
+
+@media (max-width: 480px) {
+  .trade-modal { padding: 20px; }
+  .modal-footer { align-items: flex-start; flex-direction: column; }
+  .modal-footer > div { width: 100%; }
+  .modal-footer .btn { flex: 1; }
+}

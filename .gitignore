@@ -1,0 +1,26 @@
+# Environment variables / secrets
+backend/.env
+.env
+.env.*
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+build/
+dist/
+
+# Logs
+*.log
+
+# README files
+README.md
+readme.md
+**/README.md
+**/readme.md
+# Local backups of nested Git repositories
+dashboard/.git-backup/
+frontend/.git-backup/
+# Archives
+*.zip
