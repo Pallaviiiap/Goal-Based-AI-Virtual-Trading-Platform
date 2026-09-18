@@ -24,3 +24,9 @@ dashboard/.git-backup/
 frontend/.git-backup/
 # Archives
 *.zip
+
+# Phase documentation
+PHASE_1_UI_REDESIGN.md
+PHASE_2_CORE_FOUNDATION.md
+PHASE_3_GOAL_BASED_INVESTING.md
+PHASE_*.md
