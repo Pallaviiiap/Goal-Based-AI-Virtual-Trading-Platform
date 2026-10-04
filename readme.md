@@ -8,7 +8,7 @@ The repository currently contains three independently runnable applications:
 - `dashboard`: the React trading dashboard UI.
 - `backend`: the Express API used by the dashboard for holdings, positions, and order creation.
 
-The codebase is a work in progress. Several dashboard values are static, the marketing signup page is a placeholder, and authentication, user accounts, and live market data are not implemented.
+The codebase is a work in progress. The dashboard now has Phase 2 JWT authentication and virtual-account foundations, while several market values remain static and live market data is not implemented.
 
 ## 1. Project Title
 
@@ -42,9 +42,10 @@ The UI is aimed at retail investors and traders. No user account model or identi
 - A buy dialog and sell dialog that post orders to `POST /newOrder`.
 - Holdings and positions fetched from the backend with Axios.
 - Doughnut and bar charts using Chart.js.
-- MongoDB schemas and models for holdings, positions, and orders.
+- MongoDB schemas and models for users, wallets, holdings, positions, orders, and virtual trades.
+- JWT-protected dashboard APIs with per-user virtual wallets and paper-trading order execution.
 
-The dashboard does not currently implement order history retrieval, live quotes, portfolio mutations after an order, fund transfers, authentication, validation, or a production deployment configuration.
+The dashboard does not currently implement live quotes, fund transfers, real-money trading, or a production deployment configuration. MongoDB availability is required for authentication and trading APIs.
 
 ### Overall architecture
 
@@ -631,8 +632,8 @@ PORT=
 ## Current Limitations and Incomplete Areas
 
 - The project has two separate React applications rather than one integrated frontend flow.
-- The public signup route is only a placeholder and does not create accounts.
-- There is no authentication or per-user data isolation.
+- The public marketing signup route remains a placeholder; authentication is implemented in the dashboard application.
+- Dashboard authentication uses JWTs stored in browser localStorage for this prototype.
 - Watchlist values, summary values, fund values, index values, and several totals are hard-coded.
 - The watchlist search, Analytics, More, Add funds, Withdraw, and Open Account controls have no implemented behavior.
 - The Orders page does not read the orders collection.
@@ -641,3 +642,9 @@ PORT=
 - Backend writes and reads have limited error handling and no validation.
 - The dashboard uses hard-coded localhost API URLs and has no configurable API base URL.
 - Several components retain commented-out code or unused imports from earlier implementation attempts.
+
+Phase 2 implementation details, API behavior, database ownership rules, and validation results are documented in [PHASE_2_CORE_FOUNDATION.md](PHASE_2_CORE_FOUNDATION.md).
+
+Phase 3 goal-based investing and deterministic portfolio intelligence are documented in [PHASE_3_GOAL_BASED_INVESTING.md](PHASE_3_GOAL_BASED_INVESTING.md).
+
+The dashboard exposes the deterministic portfolio intelligence at the protected `/portfolio-intelligence` route.

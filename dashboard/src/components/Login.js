@@ -1,12 +1,16 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Mail, Lock, Eye, EyeOff, ShieldCheck, AlertCircle } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import AuthBackground from "./AuthBackground";
+import TradeFlowWordmark from "./TradeFlowWordmark";
 import "./AuthPages.css";
 
 const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -25,26 +29,161 @@ const Login = () => {
     }
   };
 
-  return <AuthLayout title="Welcome back" copy="Sign in to manage your virtual portfolio.">
-    <form className="auth-form" onSubmit={handleSubmit}>
-      {error && <div className="auth-error" role="alert">{error}</div>}
-      <label>Email<input type="email" required autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} /></label>
-      <label>Password<input type="password" required autoComplete="current-password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} /></label>
-      <button className="auth-submit" disabled={isSubmitting}>{isSubmitting ? "Signing in..." : "Sign in"}</button>
-    </form>
-    <p className="auth-switch">New to Tradeflow? <Link to="/signup">Create an account</Link></p>
-  </AuthLayout>;
+  return (
+    <AuthLayout
+      kicker="WELCOME BACK"
+      title="Welcome back"
+      copy="Sign in to manage your virtual portfolio."
+      badgeText="Welcome back"
+      leadTitle="Practice. Learn. Trade smarter."
+      leadDesc="Build confidence in a risk-free virtual trading environment before real capital is on the line."
+      quoteStatement="“ A calm strategy beats a rushed trade. Master market dynamics with virtual capital. ”"
+      quoteTag="/ TradeFlow Philosophy"
+    >
+      <form className="auth-form" onSubmit={handleSubmit}>
+        {error && (
+          <div className="auth-error" role="alert">
+            <AlertCircle size={17} className="auth-error-icon" aria-hidden="true" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        <div className="auth-field">
+          <label htmlFor="login-email">Email</label>
+          <div className="auth-input-wrapper">
+            <Mail className="auth-input-icon" size={18} aria-hidden="true" />
+            <input
+              id="login-email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="name@tradeflow.com"
+              value={form.email}
+              onChange={(event) => setForm({ ...form, email: event.target.value })}
+            />
+          </div>
+        </div>
+
+        <div className="auth-field">
+          <label htmlFor="login-password">Password</label>
+          <div className="auth-input-wrapper">
+            <Lock className="auth-input-icon" size={18} aria-hidden="true" />
+            <input
+              id="login-password"
+              type={showPassword ? "text" : "password"}
+              required
+              autoComplete="current-password"
+              placeholder="••••••••"
+              value={form.password}
+              onChange={(event) => setForm({ ...form, password: event.target.value })}
+            />
+            <button
+              type="button"
+              className="auth-visibility-btn"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              tabIndex={0}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+        </div>
+
+        <button className="auth-submit" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Signing in..." : "Sign in"}
+        </button>
+      </form>
+      <p className="auth-switch">
+        New to TradeFlow? <Link to="/signup">Create an account</Link>
+      </p>
+    </AuthLayout>
+  );
 };
 
-export const AuthLayout = ({ title, copy, children }) => <main className="auth-shell">
-  <header className="auth-nav">
-    <Link className="auth-brand" to="/"><span className="brand-symbol">T</span><span>tradeflow</span></Link>
-    <nav className="auth-links" aria-label="Product navigation"><span>Stocks</span><span>Portfolio</span><span>Goals</span><span>Market</span><span>More</span></nav>
-    <div className="auth-nav-actions"><div className="auth-search"><span>⌕</span><span>Search stocks, symbols...</span><kbd>⌘ K</kbd></div><Link className="auth-nav-cta" to={title === "Welcome back" ? "/signup" : "/login"}>{title === "Welcome back" ? "Sign up" : "Sign in"}</Link></div>
-  </header>
-  <div className="auth-market-strip" aria-label="Tracked instruments"><span>NIFTY 50</span><span>SENSEX</span><span>RELIANCE</span><span>TCS</span><span>INFY</span><span>HDFCBANK</span><span>ICICIBANK</span><span>ITC</span></div>
-  <section className="auth-hero"><div className="auth-orbit auth-orbit-one" /><div className="auth-orbit auth-orbit-two" /><div className="auth-graph" aria-hidden="true"><span className="auth-graph-line" /><i className="auth-graph-point point-one" /><i className="auth-graph-point point-two" /><i className="auth-graph-point point-three" /></div><p className="auth-kicker">VIRTUAL TRADING PLATFORM</p><h1>Build Your Trading Skills<br /><strong>Before You Invest</strong></h1><p>Practice stock trading in a virtual environment.<br />Build confidence, explore strategies, and learn risk-free.</p><Link className="auth-hero-cta" to={title === "Welcome back" ? "/signup" : "/login"}>{title === "Welcome back" ? "Get started" : "Sign in to Tradeflow"}<span>→</span></Link><div className="auth-terminal" aria-hidden="true"><div className="terminal-top"><span /><span /><span /><b>Tradeflow terminal</b></div><div className="terminal-grid"><div className="terminal-chart"><i /><i /><i /><i /><i /><i /><em /></div><div className="terminal-panel"><b>Portfolio</b><span /><span /><span /></div><div className="terminal-bars"><i /><i /><i /><i /></div></div></div></section>
-  <section className="auth-access"><div className="auth-card"><div className="auth-card-top"><Link className="auth-brand" to="/"><span className="brand-symbol">T</span><span>tradeflow</span></Link><span className="auth-mode">VIRTUAL TRADING</span></div><div className="auth-heading"><p className="auth-kicker">PREMIUM FINTECH TERMINAL</p><h2 className="auth-title">{title}</h2><p className="auth-copy">{copy}</p></div>{children}</div></section>
-</main>;
+export const AuthLayout = ({
+  kicker = "WELCOME BACK",
+  title,
+  copy,
+  badgeText = "Welcome back",
+  leadTitle = "Practice. Learn. Trade smarter.",
+  leadDesc = "Build confidence in a risk-free virtual trading environment before real capital is on the line.",
+  quoteStatement = "“ A calm strategy beats a rushed trade. Master market dynamics with virtual capital. ”",
+  quoteTag = "/ TradeFlow Philosophy",
+  children,
+}) => {
+  const [zoomState, setZoomState] = useState({ isZoomedOut: false, percent: 100 });
+
+  useEffect(() => {
+    const handleZoomCheck = () => {
+      const dpr = window.devicePixelRatio || 1;
+      // In Chromium / Edge, when zoomed out significantly (e.g. 25%, 33%, 50%), dpr is < 0.85
+      if (dpr < 0.85) {
+        setZoomState({ isZoomedOut: true, percent: Math.round(dpr * 100) });
+      } else {
+        setZoomState({ isZoomedOut: false, percent: 100 });
+      }
+    };
+    handleZoomCheck();
+    const timer = setInterval(handleZoomCheck, 600);
+    window.addEventListener("resize", handleZoomCheck);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("resize", handleZoomCheck);
+    };
+  }, []);
+
+  return (
+    <main className="auth-shell">
+      {zoomState.isZoomedOut && (
+        <aside className="auth-zoom-alert" role="status" aria-live="polite">
+          <span className="auth-zoom-alert-icon" aria-hidden="true">🔍</span>
+          <span>
+            Browser Zoom is currently set to <strong>~{zoomState.percent}%</strong> (shrinking all page elements). Press{" "}
+            <kbd>Ctrl</kbd> + <kbd>0</kbd> (or <kbd>Cmd</kbd> + <kbd>0</kbd>) to reset to <strong>100%</strong> standard view.
+          </span>
+        </aside>
+      )}
+
+      <AuthBackground />
+
+      <section className="auth-panel" aria-label="TradeFlow Authentication Panel">
+        <div className="auth-panel-left">
+        <TradeFlowWordmark className="auth-brand-header" />
+
+        <div className="auth-kicker">{kicker}</div>
+        <h1 className="auth-panel-title">{title}</h1>
+        <div className="auth-accent-bar" aria-hidden="true" />
+        <p className="auth-copy">{copy}</p>
+
+        {children}
+      </div>
+
+      <aside className="auth-panel-right" aria-label="TradeFlow Welcome & Philosophy">
+        <div className="auth-top-badge">
+          <span className="auth-top-badge-text">{badgeText}</span>
+          <span className="auth-top-badge-icon" aria-hidden="true">
+            <Lock size={13} strokeWidth={2.5} />
+          </span>
+        </div>
+
+        <div className="auth-right-content">
+          <h2 className="auth-right-lead">{leadTitle}</h2>
+          <p className="auth-right-desc">{leadDesc}</p>
+
+          <div className="auth-quote-card">
+            <p className="auth-quote-statement">{quoteStatement}</p>
+            <div className="auth-quote-tag">{quoteTag}</div>
+          </div>
+        </div>
+
+        <div className="auth-secure-pill">
+          <ShieldCheck size={16} className="auth-secure-icon" aria-hidden="true" />
+          <span>Secure & Encrypted</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+  );
+};
 
 export default Login;
