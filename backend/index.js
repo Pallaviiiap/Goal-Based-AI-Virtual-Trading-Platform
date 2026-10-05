@@ -6,6 +6,7 @@ const { connectDatabase } = require("./config/database");
 const authRoutes = require("./routes/authRoutes");
 const tradingRoutes = require("./routes/tradingRoutes");
 const goalRoutes = require("./routes/goalRoutes");
+const assistantRoutes = require("./routes/assistantRoutes");
 const { errorHandler } = require("./middleware/errorHandler");
 
 const PORT = Number(process.env.PORT) || 3002;
@@ -23,6 +24,7 @@ app.get("/health", (req, res) => {
 
 app.use("/auth", authRoutes);
 app.use("/goals", goalRoutes);
+app.use("/assistant", assistantRoutes);
 app.use("/", tradingRoutes);
 app.use(errorHandler);
 
